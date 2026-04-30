@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sage - AI Career & Emotion Coach</title>
+    <!-- Modern Google Font for good typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sage</h1>
+            <p>Your AI Career & Emotion Coach. Speak your thoughts and get intelligent guidance.</p>
+        </header>
+
+        <div class="controls">
+            <button id="start-btn" class="btn primary">🎤 Start Listening</button>
+            <button id="stop-btn" class="btn secondary" disabled>⏹ Stop</button>
+        </div>
+
+        <div class="text-input-container">
+            <p>Or type your concern:</p>
+            <div class="input-group">
+                <input type="text" id="text-input" placeholder="Type your concern here...">
+                <button id="submit-btn" class="btn primary">Submit</button>
+            </div>
+        </div>
+
+        <div id="status" class="status">Click "Start Listening" or type a message to begin...</div>
+
+        <!-- Loading State -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Thinking<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+        </div>
+
+        <!-- Dashboard for displaying AI structured results -->
+        <div class="dashboard" id="dashboard" style="display: none;">
+            
+            <div class="card user-input-card">
+                <h3>Your Input</h3>
+                <p id="user-text">...</p>
+            </div>
+
+            <div class="card meta-card">
+                <div class="meta-item">
+                    <h4>Emotion</h4>
+                    <span id="emotion-badge" class="badge">...</span>
+                </div>
+                <div class="meta-item">
+                    <h4>Category</h4>
+                    <span id="category-badge" class="badge">...</span>
+                </div>
+            </div>
+
+            <div class="card suggestions-card">
+                <h3>Suggestions</h3>
+                <ul id="suggestions-list">
+                    <!-- Dynamically populated -->
+                </ul>
+            </div>
+
+            <div class="card skills-card">
+                <h3>Recommended Skills</h3>
+                <ul id="skills-list">
+                    <!-- Dynamically populated -->
+                </ul>
+            </div>
+
+            <div class="card motivation-card">
+                <h3>Motivation</h3>
+                <p id="motivation-text">...</p>
+            </div>
+
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

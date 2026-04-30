@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+.venv/
+
+# Environment variables (NEVER COMMIT THIS)
+.env
+
+# OS Files
+.DS_Store
+Thumbs.db
