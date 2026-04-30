@@ -17,15 +17,15 @@ app = Flask(__name__)
 # ==========================================
 
 # 1. Configure Google Gemini
-GENAI_API_KEY = 'AIzaSyBxOVB8-wrt2J2tv5otQWmDtRJrJJKlF2A'
+GENAI_API_KEY = os.environ.get('GEMINI_API_KEY', '')
 if GENAI_API_KEY:
     genai.configure(api_key=GENAI_API_KEY)
 else:
     print("WARNING: GEMINI_API_KEY is not set. AI Processing will fail.")
 
 # 2. Configure IBM Watson Text-to-Speech
-IBM_TTS_API_KEY = '18epIknSIodTSWFxTyxF0QXFRM4iFgZZc73vzaV8X8a3'
-IBM_TTS_URL = 'https://api.au-syd.text-to-speech.watson.cloud.ibm.com/instances/10218504-c95f-4ad3-a30a-cd03925741b8'
+IBM_TTS_API_KEY = os.environ.get('IBM_TTS_API_KEY', '')
+IBM_TTS_URL = os.environ.get('IBM_TTS_URL', '')
 
 try:
     if IBM_TTS_API_KEY and IBM_TTS_URL:
